@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Voice TTS",
+  "version": "0.3.1",
+  "description": "Read selected or pasted text aloud with ElevenLabs or your system voices.",
+  "minimum_chrome_version": "116",
+  "permissions": ["contextMenus", "offscreen", "storage", "tts"],
+  "optional_host_permissions": ["http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Browser Voice TTS",
+    "default_popup": "panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://muse.ai/*"],
+      "js": ["muse.js"],
+      "css": ["muse.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

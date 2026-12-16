@@ -1,0 +1,175 @@
+:root {
+  color-scheme: light dark;
+  --background: #f7f6fb;
+  --surface: #fff;
+  --text: #201e2a;
+  --muted: #5c5669;
+  --border: #d6d0e1;
+  --accent: #5b3dcc;
+  --on-accent: #fff;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #191621;
+    --surface: #24202f;
+    --text: #f1edf9;
+    --muted: #bcb2ce;
+    --border: #4c435b;
+    --accent: #c5afff;
+    --on-accent: #25164b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 324px;
+  background: var(--background);
+  color: var(--text);
+  font-size: 14px;
+}
+
+main {
+  display: grid;
+  gap: 9px;
+  padding: 14px;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+#current-provider,
+#status,
+#connection-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+form,
+.settings,
+.settings-group {
+  display: grid;
+  gap: 6px;
+}
+
+form,
+.settings {
+  padding-block: 8px 2px;
+}
+
+[hidden] {
+  display: none;
+}
+
+details {
+  border-top: 1px solid var(--border);
+  padding-top: 7px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+label {
+  font-weight: 650;
+}
+
+textarea,
+select,
+input:not([type="range"]),
+button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+textarea,
+select,
+input:not([type="range"]) {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+}
+
+textarea {
+  min-height: 5em;
+  resize: vertical;
+}
+
+textarea::placeholder {
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button {
+  padding: 7px 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+#read,
+#connect {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#connection-status:empty {
+  display: none;
+}
+
+.rate-label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+output {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

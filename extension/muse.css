@@ -1,0 +1,41 @@
+.browser-voice-muse-speaker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  padding: 3px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.browser-voice-muse-reply:hover .browser-voice-muse-speaker,
+.browser-voice-muse-reply:focus-within .browser-voice-muse-speaker {
+  opacity: 0.65;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.browser-voice-muse-reply .browser-voice-muse-speaker:hover,
+.browser-voice-muse-reply .browser-voice-muse-speaker:focus-visible {
+  opacity: 1;
+}
+
+.browser-voice-muse-speaker:focus-visible {
+  outline: 1px solid currentColor;
+}
+
+.browser-voice-muse-speaker svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

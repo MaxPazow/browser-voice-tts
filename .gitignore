@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.browser-voice-token
+.browser-voice-helper.log
+
+.DS_Store
+*.app/
+node_modules/
